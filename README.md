@@ -90,6 +90,8 @@
 
 以下案例图均基于 **PaperMirror-engineer-skills** 工程制图链路产出，覆盖建筑总平、构造节点详图、建筑给排水成套平面、市政管网规划以及净水厂构筑物平剖面：
 
+实际出图效果取决于模型能力，尽可能选择高性能模型。
+
 ### 建筑总平面与片区场地规划（`PaperMirror-engineer-architecture` · `site`）
 
 ![建筑总平面与场地规划案例](assets/cases/case-01-site-masterplan.png)
