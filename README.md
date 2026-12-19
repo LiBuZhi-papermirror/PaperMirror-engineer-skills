@@ -86,7 +86,23 @@
 | **规范与依据** | 靠模型记忆瞎编尺寸与条款 | **接入自研国标专业规范知识库**（MOC + 知识卡片 + 三层效力） | 
 | **跨平台能力** | 绑定 Windows COM 或玩具级 DXF | **双通道同协议**：Win 原生 CAD / Mac & Linux DXF 全链路打通 | 
 
-## 3. 真实出图案例展示
+## 3. 11 个独立 Skill 完整索引
+
+| 工作阶段 | Skill 标识 | 核心定位与交接产物 | 
+| ----- | ----- | ----- | 
+| 任务确认 | `PaperMirror-engineer-intake` | 收敛模糊需求，输出**任务确认单**（范围、专业、图纸清单、交付要求与待确认项） | 
+| 依据核对 | `PaperMirror-engineer-preflight` | 核对底图版本与资料冲突，输出**资料与依据核对单** | 
+| 专业绘图 | `PaperMirror-engineer-architecture` | 建筑工程、建筑装饰、既有建筑（10 图种）待校审图纸 | 
+| 专业绘图 | `PaperMirror-engineer-civil` | 岩土、结构、市政、道桥隧、工民建（9 图种）待校审图纸 | 
+| 专业绘图 | `PaperMirror-engineer-water` | 建筑给排水、市政管网、给水厂与污水厂（7 图种）待校审图纸 | 
+| 专业绘图 | `PaperMirror-engineer-environment` | 水/气/固废治理与环境修复防护（8 图种）待校审图纸 | 
+| 校审 | `PaperMirror-engineer-review` | 只读检查不改图，输出带 `(专业, 图种, role)` 定位的**问题清单** | 
+| 交付前整改 | `PaperMirror-engineer-correction` | 按已确认问题局部改图、加云线、留原稿并记录复核结果 | 
+| 出图交付 | `PaperMirror-engineer-delivery` | 批量出图 PDF 并机器校验页数/图幅/比例，打包交付（不改图） | 
+| 交付后修订 | `PaperMirror-engineer-revision` | 处理交付后反馈、仲裁冲突意见，或恢复指定历史版本 | 
+| 底层支撑 | `PaperMirror-engineer-cad-tools` | 双通道跨平台 CAD 读写、XDATA 角色隔离、渲染与出图脚本层 | 
+
+## 4. 真实出图案例展示
 
 以下案例图均基于 **PaperMirror-engineer-skills** 工程制图链路产出，覆盖建筑总平、构造节点详图、建筑给排水成套平面、市政管网规划以及净水厂构筑物平剖面：
 
@@ -141,7 +157,7 @@
   </tr>
 </table>
 
-## 4. 多 Agent 独立分工与四大专业 34 个标准图种
+## 5. 多 Agent 独立分工与四大专业 34 个标准图种
 
 ![多 Agent 独立分工绘图与四大专业 34 个标准图种](assets/multi-agent-disciplines.jpg)
 
@@ -154,7 +170,7 @@
 | `PaperMirror-engineer-environment` | 水污染、大气污染、固废、环境修复与防护 | 8 | 废水流程图/P&ID、治理站布置与高程、废气流程图与风管平剖、固废物流与布置、场地修复剖面、噪声防护 | 
 | `PaperMirror-engineer-water` | 建筑给排水、市政管网、给水厂与污水厂 | 7 | 建筑给排水平面与系统图、泵房/卫生间详图、市政管网平面与纵断面、厂站工艺流程图与总平面高程 | 
 
-## 5. 快速开始（直接复制这些口语提示词）
+## 6. 快速开始（直接复制这些口语提示词）
 
 安装完成后，无需记忆复杂的 Skill 名称，直接把任务原话、底图或批注发给你的 AI Agent 即可自动路由到对应阶段：
 
@@ -168,7 +184,7 @@
 | 批量出 PDF 并核对成套交付包 | 「把这几张定稿图出成 PDF，核对页数、图幅和比例，整理成交付包。」 | `PaperMirror-engineer-delivery` | 
 | 交付后甲方反悔或要回退旧版 | 「甲方发了新批注，帮我基于 v2 版本修订（或直接用回 v1 那一版）。」 | `PaperMirror-engineer-revision` | 
 
-## 6. 安装与双通道配置
+## 7. 安装与双通道配置
 
 ### 方式一：使用 `npx skills` 一键安装（推荐）
 
@@ -218,22 +234,6 @@ python3 PaperMirror-engineer-cad-tools/tools/inspect-dxf.py output/floor-plan-v1
 python3 PaperMirror-engineer-cad-tools/tools/render-dxf.py \
   output/floor-plan-v1.dxf output/floor-plan-v1.png
 ```
-
-## 7. 11 个独立 Skill 完整索引
-
-| 工作阶段 | Skill 标识 | 核心定位与交接产物 | 
-| ----- | ----- | ----- | 
-| 任务确认 | `PaperMirror-engineer-intake` | 收敛模糊需求，输出**任务确认单**（范围、专业、图纸清单、交付要求与待确认项） | 
-| 依据核对 | `PaperMirror-engineer-preflight` | 核对底图版本与资料冲突，输出**资料与依据核对单** | 
-| 专业绘图 | `PaperMirror-engineer-architecture` | 建筑工程、建筑装饰、既有建筑（10 图种）待校审图纸 | 
-| 专业绘图 | `PaperMirror-engineer-civil` | 岩土、结构、市政、道桥隧、工民建（9 图种）待校审图纸 | 
-| 专业绘图 | `PaperMirror-engineer-water` | 建筑给排水、市政管网、给水厂与污水厂（7 图种）待校审图纸 | 
-| 专业绘图 | `PaperMirror-engineer-environment` | 水/气/固废治理与环境修复防护（8 图种）待校审图纸 | 
-| 校审 | `PaperMirror-engineer-review` | 只读检查不改图，输出带 `(专业, 图种, role)` 定位的**问题清单** | 
-| 交付前整改 | `PaperMirror-engineer-correction` | 按已确认问题局部改图、加云线、留原稿并记录复核结果 | 
-| 出图交付 | `PaperMirror-engineer-delivery` | 批量出图 PDF 并机器校验页数/图幅/比例，打包交付（不改图） | 
-| 交付后修订 | `PaperMirror-engineer-revision` | 处理交付后反馈、仲裁冲突意见，或恢复指定历史版本 | 
-| 底层支撑 | `PaperMirror-engineer-cad-tools` | 双通道跨平台 CAD 读写、XDATA 角色隔离、渲染与出图脚本层 | 
 
 ## 8. 合规声明与开源协议
 
