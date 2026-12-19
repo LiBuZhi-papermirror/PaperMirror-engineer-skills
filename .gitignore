@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+output/
+*.dxf
+*.dwg
+*.pdf
+!PaperMirror-engineer-cad-tools/references/drawing-standards-manual.pdf
+*.png
+*.jpg
+*.jpeg
+!assets/
+!assets/**
+.DS_Store
+__MACOSX/
+._*

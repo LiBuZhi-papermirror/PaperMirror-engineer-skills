@@ -1,0 +1,487 @@
+[
+  {
+    "id": "geotech",
+    "direction": "岩土工程",
+    "drawing": "勘探点位图和地质剖面",
+    "mode": "scaled",
+    "scale": "平面 1:500；剖面水平 1:200、垂直 1:100",
+    "roles": [
+      {
+        "id": "survey",
+        "scope": "地形、坐标与测线",
+        "layer": "SURVEY",
+        "color": 8
+      },
+      {
+        "id": "holes",
+        "scope": "钻孔及取样点",
+        "layer": "BOREHOLE",
+        "color": 1,
+        "depends_on": [
+          "survey"
+        ]
+      },
+      {
+        "id": "strata",
+        "scope": "已确认的地层及地下水表达",
+        "layer": "STRATA",
+        "color": 8,
+        "depends_on": [
+          "holes"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "图例、孔号、地层标注与索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "survey",
+          "holes"
+        ]
+      }
+    ],
+    "input": "勘察报告、钻孔柱状记录、坐标及剖切线",
+    "check": "平面孔位、剖面孔号和原钻孔记录相符，外推解释须有依据"
+  },
+  {
+    "id": "excavation",
+    "direction": "岩土工程",
+    "drawing": "基坑、边坡、桩基及地基处理图",
+    "mode": "scaled",
+    "scale": "1:100 / 1:250",
+    "roles": [
+      {
+        "id": "datum",
+        "scope": "基准、控制线与原状地面基准",
+        "layer": "DATUM",
+        "linetype": "CENTER",
+        "color": 1
+      },
+      {
+        "id": "layout",
+        "scope": "开挖、处理、桩位和边坡位置",
+        "layer": "EXCAV",
+        "color": 7,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "support",
+        "scope": "已定支护、支撑和排降水表达",
+        "layer": "SUPPORT",
+        "color": 1,
+        "depends_on": [
+          "layout"
+        ]
+      },
+      {
+        "id": "sections",
+        "scope": "平剖控制及已定节点",
+        "layer": "SECTION",
+        "color": 7,
+        "depends_on": [
+          "layout"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "标高、编号、索引与监测点",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "layout"
+        ]
+      }
+    ],
+    "input": "已审定的岩土方案、基础资料、平面布置和断面尺寸",
+    "check": "平面和断面的位置、标高、地质与支护做法能逐项回查"
+  },
+  {
+    "id": "structure-plan",
+    "direction": "结构工程",
+    "drawing": "结构布置、配筋图或构件表",
+    "mode": "scaled",
+    "scale": "1:100",
+    "roles": [
+      {
+        "id": "datum",
+        "scope": "轴线、分层和结构标高",
+        "layer": "AXIS",
+        "linetype": "CENTER",
+        "color": 1
+      },
+      {
+        "id": "members",
+        "scope": "梁板柱墙等构件几何",
+        "layer": "MEMBER",
+        "color": 7,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "reinforcement",
+        "scope": "经确认的配筋与预应力信息",
+        "layer": "REBAR",
+        "color": 1,
+        "depends_on": [
+          "members"
+        ]
+      },
+      {
+        "id": "details",
+        "scope": "节点、留洞和连接",
+        "layer": "DETAIL",
+        "color": 7,
+        "depends_on": [
+          "members"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "构件编号、注记和索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "members"
+        ]
+      }
+    ],
+    "input": "经确认结构模型或计算成果、构件表和节点依据",
+    "check": "构件编号截面和标高跨图一致，配筋按已确认表与构造依据核对"
+  },
+  {
+    "id": "structure-details",
+    "direction": "结构工程",
+    "drawing": "基础、钢构、装配节点和构件详图",
+    "mode": "scaled",
+    "scale": "1:20 / 1:50",
+    "roles": [
+      {
+        "id": "datum",
+        "scope": "轴线、标高与构件定位",
+        "layer": "AXIS",
+        "linetype": "CENTER",
+        "color": 1
+      },
+      {
+        "id": "members",
+        "scope": "主体与连接件",
+        "layer": "MEMBER",
+        "color": 7,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "interfaces",
+        "scope": "预埋、连接和安装边界",
+        "layer": "IFACE",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "members"
+        ]
+      },
+      {
+        "id": "details",
+        "scope": "已批准节点、构件局部与表格",
+        "layer": "DETAIL",
+        "color": 7,
+        "depends_on": [
+          "members"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "构件代号、索引和尺寸",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "members"
+        ]
+      }
+    ],
+    "input": "结构条件、基础或节点选用资料、确认后的构件及连接参数",
+    "check": "定位与构件表对应，连接信息和安装责任边界清楚",
+    "note": "结构与基础构件详图；工业与民用建筑项目的设备基础和预埋也可按 building-works 出图，按委托专业与依据归属。"
+  },
+  {
+    "id": "municipal",
+    "direction": "市政工程",
+    "drawing": "管廊、井室、场地和市政构筑物土建",
+    "mode": "scaled",
+    "scale": "1:500 / 1:1000",
+    "roles": [
+      {
+        "id": "base",
+        "scope": "场地和坐标基准",
+        "layer": "BASE",
+        "color": 8
+      },
+      {
+        "id": "alignment",
+        "scope": "管廊或市政设施定位",
+        "layer": "AXIS",
+        "linetype": "CENTER",
+        "color": 1,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "structure",
+        "scope": "主体断面、舱室和井室",
+        "layer": "STRUCT",
+        "color": 7,
+        "depends_on": [
+          "alignment"
+        ]
+      },
+      {
+        "id": "interfaces",
+        "scope": "穿越、预留与相关专业接口",
+        "layer": "IFACE",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "structure"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "尺寸标高、编号和详图索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "structure"
+        ]
+      }
+    ],
+    "input": "地形、线路和设施条件，已确认的断面、井室、预留和接口",
+    "check": "平纵横的里程、井位、标高和预留一一对应，管线接口按相关专业确认"
+  },
+  {
+    "id": "road",
+    "direction": "道路桥梁隧道工程",
+    "drawing": "道路路线平面、纵断面与横断面",
+    "mode": "scaled",
+    "scale": "平面 1:1000；纵断水平 1:1000、垂直 1:100；横断 1:100 / 1:200",
+    "roles": [
+      {
+        "id": "datum",
+        "scope": "坐标、中心线和桩号",
+        "layer": "AXIS",
+        "linetype": "CENTER",
+        "color": 1
+      },
+      {
+        "id": "plan",
+        "scope": "平面线形、控制点和道路边界",
+        "layer": "PLAN",
+        "color": 7,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "profile",
+        "scope": "原地面、设计纵断和控制标高",
+        "layer": "PROFILE",
+        "color": 5,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "sections",
+        "scope": "横断面、路幅及结构层表达",
+        "layer": "SECTION",
+        "color": 7,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "桩号、线形表、标注与详图",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "datum",
+          "plan"
+        ]
+      }
+    ],
+    "input": "已定线形、桩号与坐标、设计高程、典型断面",
+    "check": "平、纵、横按共同桩号对应，水平和竖向比例分别记录并核对"
+  },
+  {
+    "id": "bridge-tunnel",
+    "direction": "道路桥梁隧道工程",
+    "drawing": "桥梁、涵洞、隧道总体与构造图",
+    "mode": "scaled",
+    "scale": "1:100 ~ 1:500（按部位）",
+    "roles": [
+      {
+        "id": "datum",
+        "scope": "线路桩号、轴线与标高",
+        "layer": "AXIS",
+        "linetype": "CENTER",
+        "color": 1
+      },
+      {
+        "id": "overall",
+        "scope": "跨径与墩台、洞口和总体布置",
+        "layer": "OVERALL",
+        "color": 7,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "structure",
+        "scope": "主体结构、基础或衬砌",
+        "layer": "STRUCT",
+        "color": 7,
+        "depends_on": [
+          "overall"
+        ]
+      },
+      {
+        "id": "interfaces",
+        "scope": "连接、接驳和已定构造详图",
+        "layer": "IFACE",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "structure"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "桩号、结构标注和详图索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "overall"
+        ]
+      }
+    ],
+    "input": "已确定的总体方案、线路与控制断面、结构及接口资料",
+    "check": "总体位置、里程和标高与道路图一致，构造图使用已确认的设计参数"
+  },
+  {
+    "id": "building-works",
+    "direction": "工业与民用建筑工程",
+    "drawing": "工业与民用建筑土建施工详图",
+    "mode": "scaled",
+    "scale": "1:50 / 1:100",
+    "roles": [
+      {
+        "id": "datum",
+        "scope": "建筑坐标、楼层和轴线",
+        "layer": "AXIS",
+        "linetype": "CENTER",
+        "color": 1
+      },
+      {
+        "id": "foundations",
+        "scope": "基础、设备基础和预埋",
+        "layer": "FDN",
+        "color": 7,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "structure",
+        "scope": "结构布置及构件",
+        "layer": "STRUCT",
+        "color": 7,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "interfaces",
+        "scope": "建筑、设备和施工接口",
+        "layer": "IFACE",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "structure"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "详图、尺寸、编号及表项",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "foundations"
+        ]
+      }
+    ],
+    "input": "建筑与结构条件图、设备接口资料和已确认施工详图",
+    "check": "轴线、标高、孔洞和设备接口与对应建筑或设备图配对",
+    "note": "工业与民用建筑的施工详图与设备基础；结构布置与配筋归 structure-plan。"
+  },
+  {
+    "id": "borehole-log",
+    "direction": "岩土工程",
+    "drawing": "钻孔柱状图",
+    "mode": "scaled",
+    "scale": "深度比例 1:100 / 1:200",
+    "roles": [
+      {
+        "id": "header",
+        "scope": "孔号、坐标、孔口标高与任务信息",
+        "layer": "HDR",
+        "color": 7
+      },
+      {
+        "id": "strata",
+        "scope": "地层柱状、层底深度与岩性描述",
+        "layer": "STRATA",
+        "color": 8,
+        "depends_on": [
+          "header"
+        ]
+      },
+      {
+        "id": "samples",
+        "scope": "取样、原位测试与试验位置",
+        "layer": "SAMPLE",
+        "color": 1,
+        "depends_on": [
+          "strata"
+        ]
+      },
+      {
+        "id": "water",
+        "scope": "初见与稳定水位表达",
+        "layer": "WATER",
+        "linetype": "DASHED",
+        "color": 4,
+        "depends_on": [
+          "strata"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "深度比例、图例与描述栏",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "header"
+        ]
+      }
+    ],
+    "input": "钻探记录、柱状样表、试验成果和勘探点位图",
+    "check": "孔号坐标标高与点位图一致，地层与记录对应，水位与观测日期分开注写，外推解释不进入柱状图",
+    "note": "单孔柱状图；勘探点位与地质剖面对应 geotech。"
+  }
+]

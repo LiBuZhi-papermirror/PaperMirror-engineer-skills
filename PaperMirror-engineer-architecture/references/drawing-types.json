@@ -1,0 +1,536 @@
+[
+  {
+    "id": "site",
+    "direction": "建筑工程",
+    "drawing": "建筑总平面与场地竖向图",
+    "mode": "scaled",
+    "scale": "1:500 / 1:1000",
+    "roles": [
+      {
+        "id": "base",
+        "scope": "用地边界、坐标与现状底图",
+        "layer": "BASE",
+        "color": 8
+      },
+      {
+        "id": "buildings",
+        "scope": "建筑轮廓、定位与间距",
+        "layer": "BLDG",
+        "color": 7,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "circulation",
+        "scope": "场地道路、出入口和室外通行",
+        "layer": "ROAD",
+        "color": 8
+      },
+      {
+        "id": "grading",
+        "scope": "场地标高、坡向及与入口衔接",
+        "layer": "GRADE",
+        "linetype": "DASHED",
+        "color": 3,
+        "depends_on": [
+          "buildings"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "图例、总图文字和尺寸",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "base",
+          "buildings"
+        ]
+      }
+    ],
+    "input": "批准的总图、测量坐标、单体定位与室内外设计标高",
+    "check": "边界和单体定位共用同一坐标系，入口标高与单体相符"
+  },
+  {
+    "id": "floor-plan",
+    "direction": "建筑工程",
+    "drawing": "建筑楼层平面图",
+    "mode": "scaled",
+    "scale": "1:100",
+    "roles": [
+      {
+        "id": "grid",
+        "scope": "轴网、轴距与轴号",
+        "layer": "AXIS",
+        "linetype": "CENTER",
+        "color": 1
+      },
+      {
+        "id": "fabric",
+        "scope": "墙体、柱及洞口边界",
+        "layer": "WALL",
+        "color": 7,
+        "depends_on": [
+          "grid"
+        ]
+      },
+      {
+        "id": "components",
+        "scope": "门窗、家具、楼梯及其他已指定组件",
+        "layer": "COMP",
+        "color": 3,
+        "depends_on": [
+          "fabric"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "文字、尺寸、索引与引线",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "grid",
+          "fabric"
+        ]
+      },
+      {
+        "id": "misc",
+        "scope": "本轮明确指定的辅助表达",
+        "layer": "MISC",
+        "color": 8,
+        "depends_on": [
+          "fabric"
+        ]
+      }
+    ],
+    "input": "楼层、轴网或定位依据、已定墙柱和洞口位置、需要的标注",
+    "check": "门窗位置与宿主墙和洞口匹配，轴间尺寸可读，相关编号与已确认表格一致"
+  },
+  {
+    "id": "elevation-section",
+    "direction": "建筑工程",
+    "drawing": "建筑立面与剖面",
+    "mode": "scaled",
+    "scale": "1:100",
+    "roles": [
+      {
+        "id": "datum",
+        "scope": "楼层标高、轴线和剖切位置",
+        "layer": "AXIS",
+        "linetype": "CENTER",
+        "color": 1
+      },
+      {
+        "id": "envelope",
+        "scope": "立面轮廓、外墙与屋面",
+        "layer": "ENVLP",
+        "color": 7,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "cut",
+        "scope": "剖切构件、楼梯和楼板关系",
+        "layer": "CUT",
+        "color": 7,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "openings",
+        "scope": "门窗及可见对象",
+        "layer": "COMP",
+        "color": 3,
+        "depends_on": [
+          "envelope"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "尺寸、标高、材料索引及详图引用",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "datum",
+          "envelope"
+        ]
+      }
+    ],
+    "input": "关联平面、指定剖切线、层高与标高、外部围护及开口资料",
+    "check": "核对剖切范围，平面定位、立面门窗、楼层和剖面高程使用同一依据"
+  },
+  {
+    "id": "detail-schedule",
+    "direction": "建筑工程",
+    "drawing": "建筑节点详图与门窗表",
+    "mode": "scaled",
+    "scale": "1:20 / 1:50",
+    "roles": [
+      {
+        "id": "reference",
+        "scope": "详图索引、构件和宿主识别",
+        "layer": "REF",
+        "linetype": "DASHED",
+        "color": 8
+      },
+      {
+        "id": "assembly",
+        "scope": "构造层次与界面",
+        "layer": "ASSEM",
+        "color": 7,
+        "depends_on": [
+          "reference"
+        ]
+      },
+      {
+        "id": "components",
+        "scope": "已确认的门窗及构件型号",
+        "layer": "COMP",
+        "color": 3,
+        "depends_on": [
+          "reference"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "节点尺寸、材料、索引和表格",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "assembly"
+        ]
+      }
+    ],
+    "input": "关联主图、选定节点或图集页、门窗表、构造做法",
+    "check": "详图索引与主图一致，表格以编号核对位置、类型和数量，标明详图实际适用范围"
+  },
+  {
+    "id": "interior",
+    "direction": "建筑装饰",
+    "drawing": "装修布置、地坪、顶棚与室内立面",
+    "mode": "scaled",
+    "scale": "1:50 / 1:100",
+    "roles": [
+      {
+        "id": "base",
+        "scope": "房间、墙体和既有固定边界",
+        "layer": "BASE",
+        "color": 8
+      },
+      {
+        "id": "finish",
+        "scope": "材料交界、铺装和墙面分区",
+        "layer": "FINISH",
+        "color": 9,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "ceiling",
+        "scope": "吊顶、标高及设备接口",
+        "layer": "CEIL",
+        "color": 4,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "fixtures",
+        "scope": "固定家具、门窗与装修构件",
+        "layer": "COMP",
+        "color": 3,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "材料索引、标注及节点",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "base"
+        ]
+      }
+    ],
+    "input": "已确认的建筑底图、装修方案、材料表、顶棚和相关设备条件",
+    "check": "铺装分界与墙体对应，立面索引正确，顶棚标高与设备条件可对照"
+  },
+  {
+    "id": "facade-detail",
+    "direction": "建筑装饰",
+    "drawing": "外装、幕墙分格与收口节点",
+    "mode": "scaled",
+    "scale": "1:50 / 1:100",
+    "roles": [
+      {
+        "id": "datum",
+        "scope": "轴线、楼层及洞口控制",
+        "layer": "AXIS",
+        "linetype": "CENTER",
+        "color": 1
+      },
+      {
+        "id": "panels",
+        "scope": "外饰面与幕墙分格",
+        "layer": "COMP",
+        "color": 3,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "interfaces",
+        "scope": "主体、洞口及收口接口",
+        "layer": "IFACE",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "details",
+        "scope": "已批准节点的局部表达",
+        "layer": "DETAIL",
+        "color": 7,
+        "depends_on": [
+          "panels"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "材料、尺寸、标高与索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "datum",
+          "panels"
+        ]
+      }
+    ],
+    "input": "立面及主体接口、批准的分格和节点、材料说明",
+    "check": "分格与主体、开口和楼层对应，节点仅采用适用做法"
+  },
+  {
+    "id": "existing",
+    "direction": "既有建筑",
+    "drawing": "现状测绘、拆改及改造后的图纸",
+    "mode": "scaled",
+    "scale": "1:100",
+    "roles": [
+      {
+        "id": "survey",
+        "scope": "测绘基准、实测对象与不可达区域",
+        "layer": "SURVEY",
+        "color": 8
+      },
+      {
+        "id": "retain",
+        "scope": "现状与保留构件",
+        "layer": "EXIST",
+        "color": 8,
+        "depends_on": [
+          "survey"
+        ]
+      },
+      {
+        "id": "demolition",
+        "scope": "确认拆除的范围",
+        "layer": "DEMO",
+        "linetype": "DASHED",
+        "color": 3,
+        "depends_on": [
+          "retain"
+        ]
+      },
+      {
+        "id": "new-work",
+        "scope": "新增及变更的工程对象",
+        "layer": "NEW",
+        "color": 1,
+        "depends_on": [
+          "retain"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "状态、施工与索引标注",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "survey"
+        ]
+      }
+    ],
+    "input": "实测记录、历史图和审批或确认后的改造范围",
+    "check": "保留、拆除和新增的图上状态清楚，实测值和历史资料分开记录"
+  },
+  {
+    "id": "heritage",
+    "direction": "既有建筑",
+    "drawing": "历史建筑测绘、保护修缮及竣工图",
+    "mode": "scaled",
+    "scale": "1:50 / 1:100",
+    "roles": [
+      {
+        "id": "survey",
+        "scope": "现状测量、基准与图像依据",
+        "layer": "SURVEY",
+        "color": 8
+      },
+      {
+        "id": "fabric",
+        "scope": "建筑形体与传统构件",
+        "layer": "WALL",
+        "color": 7,
+        "depends_on": [
+          "survey"
+        ]
+      },
+      {
+        "id": "condition",
+        "scope": "已记录的病害和状态分区",
+        "layer": "COND",
+        "linetype": "DASHED",
+        "color": 3,
+        "depends_on": [
+          "fabric"
+        ]
+      },
+      {
+        "id": "intervention",
+        "scope": "已选定的保护修缮做法",
+        "layer": "NEW",
+        "color": 1,
+        "depends_on": [
+          "fabric"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "调查编号、年代、索引与状态标识",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "survey"
+        ]
+      }
+    ],
+    "input": "现场测绘、档案、已批准的修缮方案或竣工记录，按任务选用",
+    "check": "现状、历史推定和拟实施方案可区分，节点与实测记录对应",
+    "note": "历史建筑测绘与保护修缮；一般现状拆改归 existing。"
+  },
+  {
+    "id": "roof-plan",
+    "direction": "建筑工程",
+    "drawing": "屋顶平面图",
+    "mode": "scaled",
+    "scale": "1:100 / 1:150",
+    "roles": [
+      {
+        "id": "datum",
+        "scope": "轴线、屋面标高与找坡基准",
+        "layer": "AXIS",
+        "linetype": "CENTER",
+        "color": 1
+      },
+      {
+        "id": "drainage",
+        "scope": "排水分区、坡向、天沟与雨水口",
+        "layer": "GRADE",
+        "linetype": "DASHED",
+        "color": 3,
+        "depends_on": [
+          "fabric"
+        ]
+      },
+      {
+        "id": "fabric",
+        "scope": "女儿墙、出屋面构件与屋面边界",
+        "layer": "WALL",
+        "color": 7
+      },
+      {
+        "id": "equipment",
+        "scope": "屋面设备、检修口与爬梯",
+        "layer": "EQUIP",
+        "color": 5,
+        "depends_on": [
+          "fabric"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "坡度、标高、做法索引与图例",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "datum",
+          "drainage"
+        ]
+      }
+    ],
+    "input": "关联平面与剖面、屋面做法、雨水方案和屋面设备资料",
+    "check": "坡向与雨水口对应，出屋面构件与平面和设备资料一致，檐口标高与剖面一致"
+  },
+  {
+    "id": "fire-plan",
+    "direction": "建筑工程",
+    "drawing": "防火分区与疏散示意图",
+    "mode": "scaled",
+    "scale": "1:100 / 1:150",
+    "roles": [
+      {
+        "id": "base",
+        "scope": "建筑底图、楼层和轴线",
+        "layer": "BASE",
+        "color": 8
+      },
+      {
+        "id": "zones",
+        "scope": "防火分区边界、编号与面积",
+        "layer": "ZONE",
+        "linetype": "DASHED",
+        "color": 3,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "egress",
+        "scope": "疏散楼梯、安全出口与疏散方向",
+        "layer": "EGRESS",
+        "color": 1,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "compartment",
+        "scope": "防火墙、防火门与防火卷帘",
+        "layer": "COMPT",
+        "color": 7,
+        "depends_on": [
+          "zones"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "分区面积、疏散宽度和图例",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "base",
+          "zones"
+        ]
+      }
+    ],
+    "input": "关联平面、防火分区计算、疏散要求和门窗表",
+    "check": "分区边界闭合且面积与计算一致，疏散出口与平面一致，防火构件与做法表对应",
+    "note": "防火分区与疏散专项；底图沿用对应楼层平面。"
+  }
+]

@@ -1,0 +1,386 @@
+[
+  {
+    "id": "building-plan",
+    "direction": "建筑给排水",
+    "drawing": "建筑给排水平面图",
+    "mode": "scaled",
+    "scale": "1:100",
+    "roles": [
+      {
+        "id": "base",
+        "scope": "建筑底图、楼层和轴线",
+        "layer": "BASE",
+        "color": 8
+      },
+      {
+        "id": "network",
+        "scope": "给水、排水、雨水或消防水管线及系统归属",
+        "layer": "NETWORK",
+        "color": 4,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "fixtures",
+        "scope": "器具设备、阀件和竖向立管",
+        "layer": "COMP",
+        "color": 3,
+        "depends_on": [
+          "network"
+        ]
+      },
+      {
+        "id": "interfaces",
+        "scope": "出入户、预留洞和关联专业接口",
+        "layer": "IFACE",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "编号、管径、标高、坡向和索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "network",
+          "fixtures"
+        ]
+      }
+    ],
+    "input": "确认的建筑底图、管线方案、设备和接口、已确定的尺寸与标高",
+    "check": "图层和标注区分系统，立管、接口和标识可与系统图对应"
+  },
+  {
+    "id": "building-system",
+    "direction": "建筑给排水",
+    "drawing": "建筑给排水系统图与机房示意",
+    "mode": "schematic",
+    "scale": "无比例（示意）",
+    "roles": [
+      {
+        "id": "system",
+        "scope": "系统分区与主管、立管连接",
+        "layer": "SYSTEM",
+        "color": 4,
+        "depends_on": [
+          "levels"
+        ]
+      },
+      {
+        "id": "devices",
+        "scope": "设备与阀件及其位号",
+        "layer": "COMP",
+        "color": 3,
+        "depends_on": [
+          "system"
+        ]
+      },
+      {
+        "id": "levels",
+        "scope": "确认的楼层与基准对应",
+        "layer": "LEVEL",
+        "linetype": "DASHED",
+        "color": 8
+      },
+      {
+        "id": "interfaces",
+        "scope": "建筑接驳及排放或供水接口",
+        "layer": "IFACE",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "system"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "管径、标高、流向和索引表达",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "system"
+        ]
+      }
+    ],
+    "input": "对应平面、系统连接依据、经确认的设备和水力结果、楼层标准",
+    "check": "核对立管编号、节点连通、系统及流向；示意距离独立于实测长度"
+  },
+  {
+    "id": "waterroom-detail",
+    "direction": "建筑给排水",
+    "drawing": "泵房、卫生间及管井的安装详图",
+    "mode": "scaled",
+    "scale": "1:50",
+    "roles": [
+      {
+        "id": "base",
+        "scope": "建筑、设备基础和楼层基准",
+        "layer": "BASE",
+        "color": 8
+      },
+      {
+        "id": "equipment",
+        "scope": "选定的设备、器具与检修位置",
+        "layer": "EQUIP",
+        "color": 5,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "pipework",
+        "scope": "室内段与阀件安装表达",
+        "layer": "PIPE",
+        "color": 4,
+        "depends_on": [
+          "equipment"
+        ]
+      },
+      {
+        "id": "interfaces",
+        "scope": "套管、连接、支吊架和电气等接口",
+        "layer": "IFACE",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "equipment"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "尺寸、材料、图集页和索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "pipework"
+        ]
+      }
+    ],
+    "input": "确认的设备尺寸、接口位置、建筑条件和已选节点",
+    "check": "设备进出接口对应系统，管井或机房净空按已确认条件表达"
+  },
+  {
+    "id": "network-plan",
+    "direction": "市政管网",
+    "drawing": "市政给排水管网平面与节点图",
+    "mode": "scaled",
+    "scale": "1:500 / 1:1000",
+    "roles": [
+      {
+        "id": "survey",
+        "scope": "道路底图、坐标与现状地物",
+        "layer": "SURVEY",
+        "color": 8
+      },
+      {
+        "id": "network",
+        "scope": "已定管道路径、管段与系统",
+        "layer": "NETWORK",
+        "color": 4,
+        "depends_on": [
+          "survey"
+        ]
+      },
+      {
+        "id": "nodes",
+        "scope": "井、阀、泵站连接和接驳节点",
+        "layer": "NODE",
+        "color": 4,
+        "depends_on": [
+          "network"
+        ]
+      },
+      {
+        "id": "interfaces",
+        "scope": "道路、交叉管线和外部系统接口",
+        "layer": "IFACE",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "network"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "管段、井号、管径、流向及索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "network",
+          "nodes"
+        ]
+      }
+    ],
+    "input": "定线、坐标或桩号、井表、已确认管径与接入口、地形",
+    "check": "用节点编号核对端点和系统归属，平面交叉只有证据支持时表示连通"
+  },
+  {
+    "id": "network-profile",
+    "direction": "市政管网",
+    "drawing": "管道纵断面及交叉断面",
+    "mode": "scaled",
+    "scale": "水平 1:500~1:1000、垂直 1:100~1:200",
+    "roles": [
+      {
+        "id": "datum",
+        "scope": "桩号、横竖基准和地面线",
+        "layer": "AXIS",
+        "linetype": "CENTER",
+        "color": 1
+      },
+      {
+        "id": "pipeline",
+        "scope": "管道在纵断中的几何",
+        "layer": "PIPE",
+        "color": 4,
+        "depends_on": [
+          "datum"
+        ]
+      },
+      {
+        "id": "nodes",
+        "scope": "井、构筑物和接口标高",
+        "layer": "NODE",
+        "color": 4,
+        "depends_on": [
+          "pipeline"
+        ]
+      },
+      {
+        "id": "crossings",
+        "scope": "交叉点和与其他管线的位置关系",
+        "layer": "CROSS",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "pipeline"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "坡度、管径、标高、断面尺寸及索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "datum",
+          "pipeline"
+        ]
+      }
+    ],
+    "input": "平面及井表、距离或桩号、现状与设计高程、交叉资料",
+    "check": "核对平纵的轴线、井号和高程口径，图示延伸与标高来源明确"
+  },
+  {
+    "id": "plant-flow",
+    "direction": "给水厂与污水厂",
+    "drawing": "厂站工艺流程图和系统示意",
+    "mode": "schematic",
+    "scale": "无比例（示意）",
+    "roles": [
+      {
+        "id": "train",
+        "scope": "已确定的处理单元及次序",
+        "layer": "TRAIN",
+        "color": 7
+      },
+      {
+        "id": "streams",
+        "scope": "主流、旁通、回流与排放连线",
+        "layer": "FLOW",
+        "color": 4,
+        "depends_on": [
+          "train"
+        ]
+      },
+      {
+        "id": "equipment",
+        "scope": "设备、阀门和接口位号",
+        "layer": "EQUIP",
+        "color": 5,
+        "depends_on": [
+          "train"
+        ]
+      },
+      {
+        "id": "instrument",
+        "scope": "已定仪表及控制接口",
+        "layer": "INSTR",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "equipment"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "流向、管线编号、工艺注记和外部索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "train",
+          "streams"
+        ]
+      }
+    ],
+    "input": "已确认的处理流程、设备表、管线或工艺条件、厂外接口",
+    "check": "核对位号与流向，回流、旁通和外部接口依据有据可查",
+    "note": "市政与建筑给排水的厂站工艺流程图；工业废水治理与环保专项从环境的 water-flow 进入。同一项目只画一套流程图，另一专业引用其位号。"
+  },
+  {
+    "id": "plant-layout",
+    "direction": "给水厂与污水厂",
+    "drawing": "厂站总平面、工艺高程和构筑物布置图",
+    "mode": "scaled",
+    "scale": "1:200 / 1:500",
+    "roles": [
+      {
+        "id": "site",
+        "scope": "控制坐标、地形和厂区用地",
+        "layer": "SITE",
+        "color": 8
+      },
+      {
+        "id": "structures",
+        "scope": "建筑、构筑物及已定高程",
+        "layer": "STRUCT",
+        "color": 7,
+        "depends_on": [
+          "site"
+        ]
+      },
+      {
+        "id": "equipment",
+        "scope": "设备布置和维护接口",
+        "layer": "EQUIP",
+        "color": 5,
+        "depends_on": [
+          "structures"
+        ]
+      },
+      {
+        "id": "pipework",
+        "scope": "厂内外管线、接驳和路由",
+        "layer": "PIPE",
+        "color": 4,
+        "depends_on": [
+          "structures"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "标高、位号与详图索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "structures"
+        ]
+      }
+    ],
+    "input": "定稿总图、构筑物和设备表、地形、已确认工艺水位及接口",
+    "check": "总平、工艺高程与流程中的单元和接口对应，注明各标高取自何处"
+  }
+]

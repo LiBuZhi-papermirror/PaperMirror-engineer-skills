@@ -1,0 +1,445 @@
+[
+  {
+    "id": "water-flow",
+    "direction": "水污染治理",
+    "drawing": "污废水治理工艺流程图及 P&ID",
+    "mode": "schematic",
+    "scale": "无比例（示意）",
+    "roles": [
+      {
+        "id": "process",
+        "scope": "已确定的处理单元和流程",
+        "layer": "PROC",
+        "color": 7
+      },
+      {
+        "id": "streams",
+        "scope": "进出水、回流、旁通、污泥与排放连接",
+        "layer": "FLOW",
+        "color": 4,
+        "depends_on": [
+          "process"
+        ]
+      },
+      {
+        "id": "equipment",
+        "scope": "设备、阀件与位号",
+        "layer": "EQUIP",
+        "color": 5,
+        "depends_on": [
+          "process"
+        ]
+      },
+      {
+        "id": "controls",
+        "scope": "确认的仪表、控制与外部接口",
+        "layer": "INSTR",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "equipment"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "流向、管段、单位、图例与索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "process",
+          "streams"
+        ]
+      }
+    ],
+    "input": "已确认的工艺方案、设备与流股清单、批准的仪控及排放接口",
+    "check": "对照流程和设备表核对节点连通、设备位号、进出口、旁通回流和排口",
+    "note": "工业废水治理与环保专项的工艺流程图及 P&ID；市政与建筑给排水的厂站流程图从给排水 plant-flow 进入，同一项目只画一套。"
+  },
+  {
+    "id": "water-layout",
+    "direction": "水污染治理",
+    "drawing": "污废水治理站设备布置与工艺高程",
+    "mode": "scaled",
+    "scale": "1:50 / 1:100",
+    "roles": [
+      {
+        "id": "base",
+        "scope": "场地、现况和定位基准",
+        "layer": "BASE",
+        "color": 8
+      },
+      {
+        "id": "structures",
+        "scope": "处理构筑物和高程表示",
+        "layer": "STRUCT",
+        "color": 7,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "equipment",
+        "scope": "设备位置及检修空间表达",
+        "layer": "EQUIP",
+        "color": 5,
+        "depends_on": [
+          "structures"
+        ]
+      },
+      {
+        "id": "connections",
+        "scope": "已定管线接口、构筑物及外部连接",
+        "layer": "PIPE",
+        "color": 4,
+        "depends_on": [
+          "equipment"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "到位尺寸、标高、设备标签和详图引用",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "base",
+          "structures"
+        ]
+      }
+    ],
+    "input": "厂区底图、已定工艺、设备外形和接口、构筑物资料、已确定高程",
+    "check": "图示设备编号唯一且吻合表格，工艺高程和连接对应已确认的流向"
+  },
+  {
+    "id": "air-flow",
+    "direction": "大气污染治理",
+    "drawing": "废气收集及治理工艺流程图",
+    "mode": "schematic",
+    "scale": "无比例（示意）",
+    "roles": [
+      {
+        "id": "sources",
+        "scope": "污染源、集气点和汇集关系",
+        "layer": "SRC",
+        "color": 3
+      },
+      {
+        "id": "ducts",
+        "scope": "主管、支管、旁通与流向",
+        "layer": "DUCT",
+        "color": 6,
+        "depends_on": [
+          "sources"
+        ]
+      },
+      {
+        "id": "equipment",
+        "scope": "治理设备、风机、阀件及标签",
+        "layer": "EQUIP",
+        "color": 5,
+        "depends_on": [
+          "ducts"
+        ]
+      },
+      {
+        "id": "monitoring",
+        "scope": "采样检测、排放和控制接口",
+        "layer": "INSTR",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "equipment"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "风管线号、位号、图例与技术注记",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "sources",
+          "ducts"
+        ]
+      }
+    ],
+    "input": "确认的工艺流程和排口范围、设备表、收集点和已定接口",
+    "check": "逐段回查源点至已确认排口，分清工艺流程、现场路由和监测图层"
+  },
+  {
+    "id": "air-layout",
+    "direction": "大气污染治理",
+    "drawing": "废气治理设备布置及风管平剖",
+    "mode": "scaled",
+    "scale": "1:50 / 1:100",
+    "roles": [
+      {
+        "id": "base",
+        "scope": "厂房现场、标高与结构条件",
+        "layer": "BASE",
+        "color": 8
+      },
+      {
+        "id": "equipment",
+        "scope": "治理设备、风机及已定检修空间",
+        "layer": "EQUIP",
+        "color": 5,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "ducts",
+        "scope": "风管路由、标高、穿墙和支路",
+        "layer": "DUCT",
+        "color": 6,
+        "depends_on": [
+          "equipment"
+        ]
+      },
+      {
+        "id": "interfaces",
+        "scope": "排口、检测及设备接口",
+        "layer": "IFACE",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "ducts"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "节点、标签、断面和尺寸",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "base",
+          "ducts"
+        ]
+      }
+    ],
+    "input": "已定风管及设备参数、现场尺寸、建筑条件和控制标高",
+    "check": "平剖和流程图中的风管及设备接口对应，穿越、采样和检修条件能定位"
+  },
+  {
+    "id": "waste",
+    "direction": "固体废物处理",
+    "drawing": "固废处理物流图、设施总图与设备布置",
+    "mode": "scaled",
+    "scale": "总图 1:500；布置 1:100 ~ 1:500",
+    "roles": [
+      {
+        "id": "site",
+        "scope": "分区、场地和功能边界",
+        "layer": "SITE",
+        "color": 8
+      },
+      {
+        "id": "equipment",
+        "scope": "接收、贮存、处理、转运设备与主体",
+        "layer": "EQUIP",
+        "color": 5,
+        "depends_on": [
+          "site"
+        ]
+      },
+      {
+        "id": "flows",
+        "scope": "物流、人流与区域交接",
+        "layer": "FLOW",
+        "color": 4,
+        "depends_on": [
+          "equipment"
+        ]
+      },
+      {
+        "id": "byproducts",
+        "scope": "渗滤液、废气及副产物接口",
+        "layer": "BYPROD",
+        "linetype": "DASHED",
+        "color": 3,
+        "depends_on": [
+          "flows"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "场地标注、设备号、流程索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "site",
+          "flows"
+        ]
+      }
+    ],
+    "input": "已批准布局、物料流向、处理及库区设备、残余物去向、基础边界",
+    "check": "设备、流向和分区可对应，副产物去向有依据，流程示意和物理定位分别表达",
+    "note": "设施总图与设备布置（物理定位）；工艺与产污环节示意归 waste-flow。"
+  },
+  {
+    "id": "waste-flow",
+    "direction": "固体废物处理",
+    "drawing": "固废处理工艺与产污环节示意",
+    "mode": "schematic",
+    "scale": "无比例（示意）",
+    "roles": [
+      {
+        "id": "feed",
+        "scope": "进场接收与暂存分支",
+        "layer": "FLOW",
+        "color": 4
+      },
+      {
+        "id": "process",
+        "scope": "确认的处理工段及去向",
+        "layer": "PROC",
+        "color": 7,
+        "depends_on": [
+          "feed"
+        ]
+      },
+      {
+        "id": "byproducts",
+        "scope": "废气、废水和残余物支线",
+        "layer": "BYPROD",
+        "linetype": "DASHED",
+        "color": 3,
+        "depends_on": [
+          "process"
+        ]
+      },
+      {
+        "id": "monitoring",
+        "scope": "确认的监测位置及外部接口",
+        "layer": "INSTR",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "process"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "物料名、工段号、箭头和图例",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "process"
+        ]
+      }
+    ],
+    "input": "物料流程、确认的工艺路线和处置边界",
+    "check": "主线、支线和外部转移表达清楚，图中方向对应原工艺",
+    "note": "工艺与产污环节示意，无比例；设施总图与布置归 waste。"
+  },
+  {
+    "id": "remediation",
+    "direction": "环境修复与防护",
+    "drawing": "污染场地、地下水或生态修复范围与剖面",
+    "mode": "scaled",
+    "scale": "平面 1:500；剖面 1:100 / 1:200",
+    "roles": [
+      {
+        "id": "survey",
+        "scope": "调查基准、样点、边界与地形",
+        "layer": "SURVEY",
+        "color": 8
+      },
+      {
+        "id": "zones",
+        "scope": "已确认的污染、修复或保护分区",
+        "layer": "ZONE",
+        "linetype": "DASHED",
+        "color": 3,
+        "depends_on": [
+          "survey"
+        ]
+      },
+      {
+        "id": "measures",
+        "scope": "已选修复措施、设施和剖面",
+        "layer": "MEAS",
+        "color": 1,
+        "depends_on": [
+          "zones"
+        ]
+      },
+      {
+        "id": "monitoring",
+        "scope": "观测井、点位、排放及管线接口",
+        "layer": "INSTR",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "measures"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "范围标注、标高、点位和索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "survey",
+          "zones"
+        ]
+      }
+    ],
+    "input": "经确认的调查或监测记录、修复范围、方案和坐标高程",
+    "check": "样点、分区与方案对应，实测点与解释边界可区分，未确认范围保留待核"
+  },
+  {
+    "id": "noise",
+    "direction": "环境修复与防护",
+    "drawing": "噪声振动防护布置、构造与监测图",
+    "mode": "scaled",
+    "scale": "1:100 / 1:500",
+    "roles": [
+      {
+        "id": "base",
+        "scope": "场地、设备间或相关线路定位",
+        "layer": "BASE",
+        "color": 8
+      },
+      {
+        "id": "source",
+        "scope": "噪声振动源及接受侧位置",
+        "layer": "SRC",
+        "color": 3,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "measures",
+        "scope": "已批准隔声、屏障和隔振构造",
+        "layer": "MEAS",
+        "color": 1,
+        "depends_on": [
+          "source"
+        ]
+      },
+      {
+        "id": "monitoring",
+        "scope": "受体或监测点位",
+        "layer": "INSTR",
+        "linetype": "DASHED",
+        "color": 6,
+        "depends_on": [
+          "base"
+        ]
+      },
+      {
+        "id": "annotation",
+        "scope": "点号、构造、标高和索引",
+        "layer": "ANNOT",
+        "color": 7,
+        "depends_on": [
+          "base",
+          "measures"
+        ]
+      }
+    ],
+    "input": "已确认的声源、受体、措施设计和监测位置",
+    "check": "每处措施、声源和监测点可回查，图面效果与工程效果分开记录"
+  }
+]
