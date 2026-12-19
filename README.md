@@ -6,7 +6,7 @@
 
 *以纸为镜，以规为尺 —— 把设计院的「多 Agent 分工、自研国标规范库、版本基线回档、校审分离、出图验真」完整工程化*
 
-官方网站：[papermirror.top](https://papermirror.top) · 发起团队：**无纸镜（PaperMirror）**
+官方网站：[papermirror.top](http://papermirror.top) · 发起团队：**无纸镜（PaperMirror）**
 
 </div>
 
@@ -16,7 +16,7 @@
 
 ## 1. 关于无纸镜（PaperMirror）与社区交流
 
-* **工作室与官网**：**无纸镜（PaperMirror）** 专注 AI × 工程制图与工业级设计工作流探索，致力于把真实设计院的制图标准、校审逻辑与跨专业协同转化为可复用的开源 AI 基础设施。访问官网了解更多：[papermirror.top](https://papermirror.top)
+* **工作室与官网**：**无纸镜（PaperMirror）** 专注 AI × 工程制图与工业级设计工作流探索，致力于把真实设计院的制图标准、校审逻辑与跨专业协同转化为可复用的开源 AI 基础设施。访问官网了解更多：[papermirror.top](http://papermirror.top)
 
 * **创始人与内容更新**：由创始人 **李不知** 发起并维护，持续在 **X / 小红书 / 抖音** 分享 AI 工程制图实战拆解、Skill 架构设计与行业落地案例。
 
