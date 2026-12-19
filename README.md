@@ -92,17 +92,22 @@
 
 实际出图效果取决于模型能力，尽可能选择高性能模型。
 
-### 建筑总平面与片区场地规划（`PaperMirror-engineer-architecture` · `site`）
-
-![建筑总平面与场地规划案例](assets/cases/case-01-site-masterplan.png)
-
-*大尺度片区总平面布置：用地红线、建筑轮廓、道路路网与景观绿化分层清晰，共用统一坐标系。*
-
-### 构造与结构节点详图 1:20（`PaperMirror-engineer-architecture` / `civil` · `detail-schedule`）
-
-![构造与结构节点详图案例](assets/cases/case-02-construction-details.jpg)
-
-*1:20 墙身节点、雨棚节点与楼梯节点详图：保温/防水/结构构造层次引出标注完整，标高体系与剖切定位对齐。*
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>建筑总平面与片区场地规划</strong><br/>
+      <code>PaperMirror-engineer-architecture</code> · <code>site</code><br/><br/>
+      <img src="assets/cases/case-01-site-masterplan.png" alt="建筑总平面与场地规划案例" width="100%" />
+      <br/><em>大尺度片区总平面布置：用地红线、建筑轮廓、道路路网与景观绿化分层清晰，共用统一坐标系。</em>
+    </td>
+    <td width="50%" valign="top">
+      <strong>构造与结构节点详图 1:20</strong><br/>
+      <code>PaperMirror-engineer-architecture</code> / <code>civil</code> · <code>detail-schedule</code><br/><br/>
+      <img src="assets/cases/case-02-construction-details.jpg" alt="构造与结构节点详图案例" width="100%" />
+      <br/><em>1:20 墙身节点、雨棚节点与楼梯节点详图：保温/防水/结构构造层次引出标注完整，标高体系与剖切定位对齐。</em>
+    </td>
+  </tr>
+</table>
 
 ### 多层建筑给排水与消防喷淋成套平面（`PaperMirror-engineer-water` · `building-plan`）
 
@@ -116,13 +121,25 @@
 
 *涵盖管网拓扑、等高线叠加总平、节点水压/阀门标注及材料汇总表，按图种分工规则统一输出。*
 
-### 净水厂 V 型滤池平面与 1-1 / 2-2 剖面图（`PaperMirror-engineer-water` / `environment` · `plant-layout`）
-
-![V型滤池平面布置图案例](assets/cases/case-05-v-filter-plan.jpg)
-
-![V型滤池剖面图案例](assets/cases/case-06-v-filter-sections.png)
-
-*40.1 m × 43.3 m 双组 8 座 V 型滤池总平面与纵横剖面图：完整表达反冲洗泵房、鼓风机房、DN500/DN600/DN1400 管廊、滤层高程与工艺说明。*
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>净水厂 V 型滤池平面布置图</strong><br/>
+      <code>PaperMirror-engineer-water</code> / <code>environment</code> · <code>plant-layout</code><br/><br/>
+      <img src="assets/cases/case-05-v-filter-plan.jpg" alt="V型滤池平面布置图案例" width="100%" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>净水厂 V 型滤池 1-1 / 2-2 剖面图</strong><br/>
+      <code>PaperMirror-engineer-water</code> / <code>environment</code> · <code>plant-layout</code><br/><br/>
+      <img src="assets/cases/case-06-v-filter-sections.png" alt="V型滤池剖面图案例" width="100%" />
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <em>40.1 m × 43.3 m 双组 8 座 V 型滤池总平面与纵横剖面图：完整表达反冲洗泵房、鼓风机房、DN500/DN600/DN1400 管廊、滤层高程与工艺说明。</em>
+    </td>
+  </tr>
+</table>
 
 ## 4. 多 Agent 独立分工与四大专业 34 个标准图种
 
