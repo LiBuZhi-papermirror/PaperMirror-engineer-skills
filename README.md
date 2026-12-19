@@ -20,15 +20,21 @@
 
 * **创始人与内容更新**：由创始人 **李不知** 发起并维护，持续分享 AI 工程制图实战拆解、Skill 架构设计与行业落地案例。
 
-* **微信交流与企业定制**：
-
-  * 创始人微信：**`WZJ052788`**（添加请备注「制图」或「商务合作 / ai工程落地」）
-
-<img src="assets/wechat-qr.jpg" alt="无纸镜创始人微信二维码 WZJ052788" width="220" />
-
-* **Skill 交流群**：扫码加入 QQ 群，群号 **`1138473369`**
-
-<img src="assets/qq-group-qr.jpg" alt="PaperMirror Skill 交流群二维码 群号 1138473369" width="220" />
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>微信交流与企业定制</strong><br/>
+      创始人微信：<code>WZJ052788</code><br/>
+      添加请备注「制图」或「商务合作 / ai工程落地」<br/><br/>
+      <img src="assets/wechat-qr.jpg" alt="无纸镜创始人微信二维码 WZJ052788" width="220" />
+    </td>
+    <td width="50%" valign="top">
+      <strong>Skill 交流群</strong><br/>
+      扫码加入 QQ 群，群号 <code>1138473369</code><br/><br/>
+      <img src="assets/qq-group-qr.jpg" alt="PaperMirror Skill 交流群二维码 群号 1138473369" width="220" />
+    </td>
+  </tr>
+</table>
 
 ## 2. 六阶段全链路工作流与核心亮点
 
